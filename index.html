@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoltShield — Elektr Shitlar Markazi</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-theme">
+    <!-- Toast Notifications Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Header Navigation -->
+    <header class="header">
+        <div class="header-container">
+            <a href="#" class="logo">
+                <span class="logo-pulse"></span>
+                VoltShield
+            </a>
+
+            <!-- Search Bar -->
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" id="search-input" placeholder="Elektr shitlarini qidirish..." data-translate-placeholder="search_placeholder">
+            </div>
+
+            <!-- Header Actions -->
+            <div class="header-actions">
+                <!-- Language Switcher -->
+                <div class="lang-switcher">
+                    <button class="lang-btn active" data-lang="uz">UZ</button>
+                    <button class="lang-btn" data-lang="en">EN</button>
+                    <button class="lang-btn" data-lang="ru">RU</button>
+                </div>
+
+                <!-- Theme Toggle -->
+                <button id="theme-toggle" class="theme-toggle-btn" title="Mavzuni o'zgartirish" data-translate-title="toggle_theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+
+                <!-- Cart Button -->
+                <button id="cart-toggle-btn" class="cart-btn">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span id="cart-badge" class="cart-badge">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Promo Section -->
+    <section class="hero-section">
+        <div class="hero-glow"></div>
+        <div class="hero-container">
+            <div class="hero-content">
+                <span class="hero-badge" data-translate="hot_deal">Maxsus Taklif!</span>
+                <h1 class="hero-title" data-translate="hero_title">Xavfsiz va Sifatli Elektr Shitlari</h1>
+                <p class="hero-subtitle" data-translate="hero_subtitle">Sanoat ob'ektlari, ko'p qavatli uylar va mahallalar uchun (tok va svet taqsimlovchi) GRSh, VRU hamda hisoblagich shitlari kafolat bilan.</p>
+                
+                <!-- Countdown Timer -->
+                <div class="countdown-container">
+                    <div class="countdown-label" data-translate="sale_ends">Chegirma tugashiga qoldi:</div>
+                    <div class="countdown-timer">
+                        <div class="timer-segment">
+                            <span id="timer-hours">02</span>
+                            <small data-translate="hours">soat</small>
+                        </div>
+                        <span class="timer-separator">:</span>
+                        <div class="timer-segment">
+                            <span id="timer-minutes">45</span>
+                            <small data-translate="minutes">daqiqa</small>
+                        </div>
+                        <span class="timer-separator">:</span>
+                        <div class="timer-segment">
+                            <span id="timer-seconds">50</span>
+                            <small data-translate="seconds">soniya</small>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="#catalog-section" class="btn btn-primary btn-lg ripple">
+                    <i class="fa-solid fa-bolt"></i>
+                    <span data-translate="shop_now">Katalogga o'tish</span>
+                </a>
+            </div>
+            <div class="hero-image-container">
+                <img src="assets/main_distribution.png" alt="Main Distribution Panel" class="hero-promo-img" style="max-height: 400px;">
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Store Catalog -->
+    <main id="catalog-section" class="catalog-section">
+        <div class="catalog-container">
+            <!-- Section Header -->
+            <div class="section-header">
+                <h2 class="section-title" data-translate="our_catalog">Mahsulotlarimiz</h2>
+                <div class="catalog-controls">
+                    <!-- Category Filters -->
+                    <div class="categories-filter" id="categories-filter">
+                        <button class="filter-btn active" data-category="all" data-translate="cat_all">Barchasi</button>
+                        <button class="filter-btn" data-category="industrial" data-translate="cat_industrial">Sanoat shitlari</button>
+                        <button class="filter-btn" data-category="distribution" data-translate="cat_distribution">Taqsimlash shitlari</button>
+                        <button class="filter-btn" data-category="metering" data-translate="cat_metering">Hisob-kitob shitlari</button>
+                        <button class="filter-btn" data-category="components" data-translate="cat_components">Butlovchilar</button>
+                    </div>
+
+                    <!-- Sorting -->
+                    <div class="sort-wrapper">
+                        <label for="sort-select" data-translate="sort_by">Saralash:</label>
+                        <select id="sort-select" class="sort-select">
+                            <option value="default" data-translate="sort_default">Standart</option>
+                            <option value="price-low" data-translate="sort_price_low">Narx: Pastdan Yuqoriga</option>
+                            <option value="price-high" data-translate="sort_price_high">Narx: Yuqoridan Pastga</option>
+                            <option value="rating" data-translate="sort_rating">Reyting bo'yicha</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Grid -->
+            <div id="product-grid" class="product-grid">
+                <!-- Products will be generated dynamically by JavaScript -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Shopping Cart Drawer (Right Sidebar) -->
+    <div id="cart-drawer" class="cart-drawer">
+        <div class="cart-overlay" id="cart-overlay"></div>
+        <div class="cart-content">
+            <div class="cart-header">
+                <h3>
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span data-translate="shopping_cart">Savat</span>
+                </h3>
+                <button id="cart-close-btn" class="cart-close-btn">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Cart Items List -->
+            <div id="cart-items" class="cart-items">
+                <!-- Cart items generated by JS -->
+            </div>
+
+            <!-- Cart Footer Summary -->
+            <div class="cart-footer">
+                <div class="cart-summary-row">
+                    <span data-translate="subtotal">Jami summa:</span>
+                    <span id="cart-subtotal" class="cart-price-highlight">0 UZS</span>
+                </div>
+                <div class="cart-summary-row discount-row">
+                    <span data-translate="discount">Chegirma:</span>
+                    <span id="cart-discount">-0 UZS</span>
+                </div>
+                <div class="cart-summary-row total-row">
+                    <strong data-translate="total">To'lanadigan summa:</strong>
+                    <strong id="cart-total" class="cart-total-price">0 UZS</strong>
+                </div>
+
+                <div class="cart-actions">
+                    <button id="checkout-btn" class="btn btn-primary btn-block" disabled>
+                        <i class="fa-solid fa-file-invoice"></i>
+                        <span data-translate="checkout_now">Rasmiylashtirish</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Details Modal -->
+    <div id="details-modal" class="modal">
+        <div class="modal-overlay" id="details-overlay"></div>
+        <div class="modal-container">
+            <button id="details-close-btn" class="modal-close-btn">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="modal-content-grid" id="details-modal-content">
+                <!-- Dynamically populated -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkout-modal" class="modal">
+        <div class="modal-overlay" id="checkout-overlay"></div>
+        <div class="modal-container modal-medium">
+            <button id="checkout-close-btn" class="modal-close-btn">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="checkout-form-container">
+                <h2 data-translate="checkout_title">Buyurtmani rasmiylashtirish</h2>
+                
+                <form id="checkout-form">
+                    <div class="form-group">
+                        <label for="checkout-name" data-translate="label_name">Buyurtmachi (F.I.Sh. yoki Kompaniya)</label>
+                        <input type="text" id="checkout-name" required placeholder="To'liq ism yoki tashkilot nomi...">
+                    </div>
+                    <div class="form-group">
+                        <label for="checkout-phone" data-translate="label_phone">Telefon raqamingiz</label>
+                        <input type="tel" id="checkout-phone" required placeholder="+998 (90) 123-45-67">
+                    </div>
+                    <div class="form-group">
+                        <label for="checkout-address" data-translate="label_address">Yetkazib berish/O'rnatish manzili</label>
+                        <input type="text" id="checkout-address" required placeholder="Shahar, tuman, mahalla, ko'cha...">
+                    </div>
+
+                    <div class="promo-section">
+                        <label for="promo-code" data-translate="promo_label">Promo kod (Ixtiyoriy)</label>
+                        <div class="promo-input-group">
+                            <input type="text" id="promo-code" placeholder="SHIT20, VOLT30...">
+                            <button type="button" id="apply-promo-btn" class="btn btn-secondary" data-translate="apply">Kiritish</button>
+                        </div>
+                        <small id="promo-message" class="promo-message"></small>
+                    </div>
+
+                    <div class="checkout-summary">
+                        <div class="summary-line">
+                            <span data-translate="items_total">Mahsulotlar summasi:</span>
+                            <span id="checkout-subtotal">0 UZS</span>
+                        </div>
+                        <div class="summary-line text-success">
+                            <span data-translate="promo_discount">Promo kod chegirmasi:</span>
+                            <span id="checkout-discount">-0 UZS</span>
+                        </div>
+                        <hr>
+                        <div class="summary-line total-line">
+                            <strong data-translate="final_total">Jami to'lov:</strong>
+                            <strong id="checkout-total">0 UZS</strong>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block btn-lg">
+                        <i class="fa-solid fa-truck-fast"></i>
+                        <span data-translate="place_order">Buyurtma berish</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="success-modal" class="modal">
+        <div class="modal-overlay" id="success-overlay"></div>
+        <div class="modal-container modal-small text-center">
+            <div class="success-animation">
+                <div class="checkmark-circle">
+                    <div class="background"></div>
+                    <div class="checkmark draw"></div>
+                </div>
+            </div>
+            <h2 data-translate="order_success">Buyurtmangiz qabul qilindi!</h2>
+            <p class="success-desc" data-translate="order_success_desc">Muhandislarimiz tez orada siz bilan bog'lanishadi. Buyurtma holatini quyida kuzatishingiz mumkin.</p>
+            
+            <div class="order-tracker">
+                <h4 data-translate="order_status">Buyurtma holati:</h4>
+                <div class="tracker-steps">
+                    <div class="tracker-step active" id="step-placed">
+                        <i class="fa-solid fa-file-invoice-dollar"></i>
+                        <span data-translate="status_placed">Qabul qilindi</span>
+                    </div>
+                    <div class="tracker-step" id="step-packing">
+                        <i class="fa-solid fa-gears"></i>
+                        <span data-translate="status_packing">Yig'ilmoqda</span>
+                    </div>
+                    <div class="tracker-step" id="step-delivering">
+                        <i class="fa-solid fa-truck-ramp-box"></i>
+                        <span data-translate="status_delivering">Yetkazilmoqda</span>
+                    </div>
+                </div>
+                <div class="tracker-progress">
+                    <div class="tracker-progress-bar" id="tracker-bar" style="width: 15%"></div>
+                </div>
+            </div>
+
+            <button id="success-close-btn" class="btn btn-primary btn-block">
+                <span data-translate="continue_shopping">Katalogga qaytish</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h3>VoltShield</h3>
+                <p data-translate="footer_desc">O'zbekistondagi eng yirik elektr shitlar, taqsimlash shkaflari va tok uskunalari yetkazib beruvchi do'koni. Sifat va xavfsizlik — bosh maqsadimiz.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fa-brands fa-telegram"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4 data-translate="footer_categories">Kategoriyalar</h4>
+                <ul>
+                    <li><a href="#catalog-section" class="category-link" data-category="industrial" data-translate="cat_industrial">Sanoat shitlari</a></li>
+                    <li><a href="#catalog-section" class="category-link" data-category="distribution" data-translate="cat_distribution">Taqsimlash shitlari</a></li>
+                    <li><a href="#catalog-section" class="category-link" data-category="metering" data-translate="cat_metering">Hisob-kitob shitlari</a></li>
+                    <li><a href="#catalog-section" class="category-link" data-category="components" data-translate="cat_components">Butlovchi qismlar</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4 data-translate="footer_contact">Aloqa bo'limi</h4>
+                <p><i class="fa-solid fa-phone"></i> +998 (71) 200-50-60</p>
+                <p><i class="fa-solid fa-envelope"></i> sales@voltshield.uz</p>
+                <p><i class="fa-solid fa-location-dot"></i> Toshkent sh., Chilonzor sanoat zonasi, 12-uy</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 VoltShield. <span data-translate="all_rights">Barcha huquqlar himoyalangan.</span></p>
+        </div>
+    </footer>
+
+    <!-- Main JavaScript Code -->
+    <script src="app.js"></script>
+</body>
+</html>
